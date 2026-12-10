@@ -50,8 +50,8 @@ export default function Footer() {
               <span className="font-['Barlow_Condensed'] text-[2rem] font-extrabold uppercase leading-none">Arena<span className="text-[#3ECF8E]">X</span></span>
             </Link>
             <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-[#9A9AA2]">Free Fire tournaments for players in Pakistan.</p>
-            <a className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#3ECF8E] transition-colors hover:text-[#8AF0C0]" href="mailto:arenasupport@gmail.com">
-              arenasupport@gmail.com <ArrowUpRight size={15} />
+            <a className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#3ECF8E] transition-colors hover:text-[#8AF0C0]" href="mailto:arenasupprt@gmail.com">
+              arenasupprt@gmail.com <ArrowUpRight size={15} />
             </a>
           </div>
           <nav aria-label="Explore" className="grid content-start gap-3">

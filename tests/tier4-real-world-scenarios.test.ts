@@ -81,10 +81,10 @@ describe('Tier 4: Real-World Scenarios Suite', () => {
       };
 
       // Form generates mailto URL
-      const mailtoUrl = generateMailtoUrl(playerTicket, 'arenasupport@gmail.com');
+      const mailtoUrl = generateMailtoUrl(playerTicket, 'arenasupprt@gmail.com');
 
       // Verify protocol and address
-      assert.ok(mailtoUrl.startsWith('mailto:arenasupport@gmail.com'));
+      assert.ok(mailtoUrl.startsWith('mailto:arenasupprt@gmail.com'));
 
       // Verify subject is properly encoded
       const expectedSubject = encodeURIComponent('[ArenaX Contact] ' + playerTicket.subject);
@@ -116,7 +116,7 @@ describe('Tier 4: Real-World Scenarios Suite', () => {
       }
 
       assert.equal(submittedMode, 'mailto');
-      assert.ok(mailtoGenerated.startsWith('mailto:arenasupport@gmail.com'));
+      assert.ok(mailtoGenerated.startsWith('mailto:arenasupprt@gmail.com'));
       assert.ok(mailtoGenerated.includes(encodeURIComponent('Fatima Noor')));
     });
 

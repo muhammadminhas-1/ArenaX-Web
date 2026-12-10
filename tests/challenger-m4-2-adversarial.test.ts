@@ -218,7 +218,7 @@ describe('Adversarial Challenger Suite M4-2: Tokens, Syntax Balance & Copy Parit
         assert.ok(footer.includes('https://www.facebook.com/share/17NfG8Syiq/'), 'Facebook link');
         assert.ok(footer.includes('https://www.instagram.com/arenaxbattlefield'), 'Instagram link');
         assert.ok(footer.includes('https://youtube.com/@arenax_15'), 'YouTube link');
-        assert.ok(footer.includes('mailto:arenasupport@gmail.com'), 'Support email link');
+        assert.ok(footer.includes('mailto:arenasupprt@gmail.com'), 'Support email link');
         assert.ok(footer.includes('© 2026 ArenaX. All rights reserved.'), 'Copyright notice');
       });
 
@@ -338,7 +338,7 @@ describe('Adversarial Challenger Suite M4-2: Tokens, Syntax Balance & Copy Parit
         assert.ok(faq.includes('Chat on WhatsApp'), 'WhatsApp CTA button');
         assert.ok(faq.includes('Email Support'), 'Email CTA button');
         assert.ok(faq.includes('https://wa.me/+923169503739'), 'WhatsApp URL');
-        assert.ok(faq.includes('mailto:arenasupport@gmail.com'), 'Email mailto');
+        assert.ok(faq.includes('mailto:arenasupprt@gmail.com'), 'Email mailto');
       });
     });
 
@@ -356,7 +356,7 @@ describe('Adversarial Challenger Suite M4-2: Tokens, Syntax Balance & Copy Parit
       });
 
       it('preserves 3 channel cards', () => {
-        assert.ok(contact.includes('Email Support') && contact.includes('arenasupport@gmail.com'), 'Email channel');
+        assert.ok(contact.includes('Email Support') && contact.includes('arenasupprt@gmail.com'), 'Email channel');
         assert.ok(contact.includes('WhatsApp Live Support') && contact.includes('+92 316 9503739'), 'WhatsApp channel');
         assert.ok(contact.includes('Helpdesk Availability') && contact.includes('Monday – Sunday (24/7 PKT)'), 'Availability channel');
       });
@@ -391,7 +391,7 @@ describe('Adversarial Challenger Suite M4-2: Tokens, Syntax Balance & Copy Parit
         assert.ok(terms.includes('Account & Fund Security'), 'Section 3');
         assert.ok(terms.includes('Skill-Based Gaming Classification'), 'Section 4');
         assert.ok(terms.includes('Disqualification & Bans'), 'Section 5');
-        assert.ok(terms.includes('arenasupport@gmail.com'), 'Compliance email');
+        assert.ok(terms.includes('arenasupprt@gmail.com'), 'Compliance email');
       });
 
       it('Privacy.tsx preserves all 4 sections and Pakistan governance notice', () => {
@@ -400,7 +400,7 @@ describe('Adversarial Challenger Suite M4-2: Tokens, Syntax Balance & Copy Parit
         assert.ok(privacy.includes('How Information is Used'), 'Section 2');
         assert.ok(privacy.includes('Data Security & Storage'), 'Section 3');
         assert.ok(privacy.includes('Contacting the Privacy Officer'), 'Section 4');
-        assert.ok(privacy.includes('arenasupport@gmail.com'), 'Privacy officer email');
+        assert.ok(privacy.includes('arenasupprt@gmail.com'), 'Privacy officer email');
       });
 
       it('RefundPolicy.tsx preserves all 4 sections and 100% automated refund guarantee', () => {
@@ -409,7 +409,7 @@ describe('Adversarial Challenger Suite M4-2: Tokens, Syntax Balance & Copy Parit
         assert.ok(refund.includes('In-Game Room Technical Disruptions'), 'Section 2');
         assert.ok(refund.includes('Voluntary Player Withdrawals'), 'Section 3');
         assert.ok(refund.includes('Dispute Contact'), 'Section 4');
-        assert.ok(refund.includes('arenasupport@gmail.com'), 'Refund email');
+        assert.ok(refund.includes('arenasupprt@gmail.com'), 'Refund email');
       });
 
       it('FairPlay.tsx preserves all 4 sections and anti-cheat policies', () => {
@@ -418,7 +418,7 @@ describe('Adversarial Challenger Suite M4-2: Tokens, Syntax Balance & Copy Parit
         assert.ok(fair.includes('In-Game UID Validation'), 'Section 2');
         assert.ok(fair.includes('Anti-Photoshop & Tamper Detection'), 'Section 3');
         assert.ok(fair.includes('Lifetime Hardware Bans'), 'Section 4');
-        assert.ok(fair.includes('arenasupport@gmail.com'), 'Dispute email');
+        assert.ok(fair.includes('arenasupprt@gmail.com'), 'Dispute email');
       });
 
       it('All 4 legal pages feature sticky Table of Contents and Legal Directory switcher', () => {

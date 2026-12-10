@@ -104,11 +104,11 @@ describe('Adversarial Challenger Suite M5-2: Feature Inventory & Invariant Verif
     ];
 
     for (const relPath of emailFiles) {
-      it(`${relPath} preserves verbatim support email 'arenasupport@gmail.com'`, () => {
+      it(`${relPath} preserves verbatim support email 'arenasupprt@gmail.com'`, () => {
         const content = readFile(relPath);
         assert.ok(
-          content.includes('arenasupport@gmail.com'),
-          `${relPath} must contain arenasupport@gmail.com`
+          content.includes('arenasupprt@gmail.com'),
+          `${relPath} must contain arenasupprt@gmail.com`
         );
       });
     }
@@ -368,7 +368,7 @@ describe('Adversarial Challenger Suite M5-2: Feature Inventory & Invariant Verif
     it('Feature 19: Global Supabase Footer (Footer.tsx)', () => {
       const ftContent = readFile('src/components/Footer.tsx');
       assert.ok(ftContent.includes('Arena') && ftContent.includes('text-[#3ECF8E]'), 'Brand intact');
-      assert.ok(ftContent.includes('arenasupport@gmail.com'), 'Email intact');
+      assert.ok(ftContent.includes('arenasupprt@gmail.com'), 'Email intact');
       assert.ok(ftContent.includes('© 2026 ArenaX. All rights reserved.'), 'Copyright intact');
     });
 
@@ -391,7 +391,7 @@ describe('Adversarial Challenger Suite M5-2: Feature Inventory & Invariant Verif
       assert.ok(faqContent.includes('Frequently Asked Questions'), 'Headline intact');
       assert.ok(faqContent.includes('What is ArenaX?'), 'Question 1 intact');
       assert.ok(faqContent.includes('Still Have Questions?'), 'Helpdesk box intact');
-      assert.ok(faqContent.includes('arenasupport@gmail.com'), 'Email intact');
+      assert.ok(faqContent.includes('arenasupprt@gmail.com'), 'Email intact');
     });
 
     it('Feature 23: Contact Helpdesk Page (Contact.tsx)', () => {
@@ -420,8 +420,8 @@ describe('Adversarial Challenger Suite M5-2: Feature Inventory & Invariant Verif
       // All link to support email
       for (const legal of [termsContent, privacyContent, refundContent, fairplayContent]) {
         assert.ok(
-          legal.includes('arenasupport@gmail.com'),
-          'Legal pages must link to arenasupport@gmail.com'
+          legal.includes('arenasupprt@gmail.com'),
+          'Legal pages must link to arenasupprt@gmail.com'
         );
       }
     });

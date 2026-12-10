@@ -14,7 +14,7 @@ Documenting these items ensures that:
 
 | # | Topic | Current State in Codebase | Mobile App Evidence | Proposed Resolution | Decision Status |
 |---|---|---|---|---|---|
-| **1** | **Official Support Email Address** | Inconsistent across pages: `arenasupprt@gmail.com` (typo in Contact, FAQ, Terms, index.html) vs `support@arenax.com` (Footer). | `arenasupport@gmail.com` is referenced in app support files. | **Standardize to `arenasupport@gmail.com`** across all 5 pages, footer, and schema markup to prevent dropped user inquiries. | **Awaiting Confirmation** |
+| **1** | **Official Support Email Address** | Inconsistent across pages: `arenasupprt@gmail.com` (typo in Contact, FAQ, Terms, index.html) vs `support@arenax.com` (Footer). | `arenasupprt@gmail.com` is referenced in app support files. | **Standardize to `arenasupprt@gmail.com`** across all 5 pages, footer, and schema markup to prevent dropped user inquiries. | **Awaiting Confirmation** |
 | **2** | **Official APK Download Source** | Hardcoded to: `https://github.com/abuzarkhan1/ArenaX-Web/releases/download/v2.6/ArenaX.apk` | App documentation lists `v1.0.0` as release build; GitHub release is `v2.6`. | **Preserve the working GitHub release URL** so existing download functionality is never broken. Clarify whether a direct CDN or Play Store URL is planned. | **Awaiting Confirmation** |
 | **3** | **Official Canonical Domain** | `index.html` uses `https://marenax.site/`; `App.tsx` SEO component uses `https://marenax.com/`. | Deployment is already active. User clarified: *"website already deployed doesnot need any domain it was just for your knowledge"*. | **Retain existing dual references** without altering deployment configuration or DNS. | **Confirmed (No change needed)** |
 | **4** | **Support Working Hours** | Contact page states: *"Mon-Sat, 9 AM to 6 PM IST"* (Indian Standard Time). | ArenaX is specialized for Pakistan. | **Update to `PKT` (Pakistan Standard Time)**: *"Mon-Sat, 9:00 AM to 6:00 PM PKT"*. | **Awaiting Confirmation** |
@@ -26,7 +26,7 @@ Documenting these items ensures that:
 ---
 
 ## 3. Summary of Recommendations for Immediate Action
-1. **Email Fix**: Approve updating `arenasupprt@gmail.com` to `arenasupport@gmail.com`.
+1. **Email Fix**: Approve updating `arenasupprt@gmail.com` to `arenasupprt@gmail.com`.
 2. **Jurisdiction Fix**: Approve correcting "Bangalore, Pakistan / Karnataka" to Pakistani arbitration law and competent Pakistani courts.
 3. **Timezone Fix**: Approve changing support hours from `IST` to `PKT`.
 4. **Game Focus**: Approve focusing primary copy exclusively on Free Fire (Bermuda and Clash Squad), while keeping PUBG keywords purely in background SEO tags.

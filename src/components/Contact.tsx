@@ -5,7 +5,7 @@ import { seoFor } from '../data/seo';
 import PageHero from './page/PageHero';
 
 const CHANNELS = [
-  { icon: Mail, label: 'Email', value: 'arenasupport@gmail.com', href: 'mailto:arenasupport@gmail.com' },
+  { icon: Mail, label: 'Email', value: 'arenasupprt@gmail.com', href: 'mailto:arenasupprt@gmail.com' },
   { icon: MessageSquare, label: 'WhatsApp', value: '+92 316 9503739', href: 'https://wa.me/+923169503739', external: true },
   { icon: Clock, label: 'Hours', value: 'Monday – Sunday (24/7 PKT)' },
 ];
@@ -41,7 +41,7 @@ export const Contact = () => {
       }
     } else {
       // Direct mailto fallback when no external webhook is configured
-      const mailtoUrl = `mailto:arenasupport@gmail.com?subject=${encodeURIComponent(`[ArenaX Contact] ${formData.subject}`)}&body=${encodeURIComponent(
+      const mailtoUrl = `mailto:arenasupprt@gmail.com?subject=${encodeURIComponent(`[ArenaX Contact] ${formData.subject}`)}&body=${encodeURIComponent(
         `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
       )}`;
       window.location.href = mailtoUrl;
