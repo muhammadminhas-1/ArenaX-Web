@@ -401,12 +401,12 @@ describe('Adversarial Challenger Suite M5: Final Tier 5 Hardening & White-Box Au
         return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       }
 
-      const email = 'arenasupport@gmail.com';
+      const email = 'arenasupprt@gmail.com';
       const subject = 'Inquiry & Support #104';
       const body = 'Hello! My IGN is AX_Sniper & UID is 12345. اکاؤنٹ تصدیق درکار ہے';
 
       const mailtoUrl = generateMailto(email, subject, body);
-      assert.ok(mailtoUrl.startsWith('mailto:arenasupport@gmail.com?subject='));
+      assert.ok(mailtoUrl.startsWith('mailto:arenasupprt@gmail.com?subject='));
       assert.ok(!mailtoUrl.includes('& '), 'Parameters must not have raw unencoded spaces');
       assert.ok(mailtoUrl.includes(encodeURIComponent('AX_Sniper & UID')));
       assert.ok(mailtoUrl.includes(encodeURIComponent('اکاؤنٹ تصدیق درکار ہے')));

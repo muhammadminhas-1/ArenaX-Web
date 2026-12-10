@@ -268,7 +268,7 @@ describe('Adversarial Challenger Suite: Milestone 4 (Negative Invariants, Intera
   // 5. Email Mailto Uniformity & Contact Fallback Generator
   // =========================================================================
   describe('5. Email Mailto Contracts & Contact Form Fallback Generator', () => {
-    it('verifies mailto link target across all Milestone 4 components points strictly to arenasupport@gmail.com', () => {
+    it('verifies mailto link target across all Milestone 4 components points strictly to arenasupprt@gmail.com', () => {
       const filesWithSupportEmail = [
         { name: 'Footer.tsx', src: footerSrc },
         { name: 'Contact.tsx', src: contactSrc },
@@ -281,8 +281,8 @@ describe('Adversarial Challenger Suite: Milestone 4 (Negative Invariants, Intera
 
       for (const f of filesWithSupportEmail) {
         assert.ok(
-          f.src.includes('mailto:arenasupport@gmail.com'),
-          `${f.name} must contain href="mailto:arenasupport@gmail.com"`
+          f.src.includes('mailto:arenasupprt@gmail.com'),
+          `${f.name} must contain href="mailto:arenasupprt@gmail.com"`
         );
       }
     });
@@ -317,7 +317,7 @@ describe('Adversarial Challenger Suite: Milestone 4 (Negative Invariants, Intera
 
     // Oracle for Contact.tsx mailto fallback URL generation
     function generateMailtoFallback(formData: { name: string; email: string; subject: string; message: string }): string {
-      return `mailto:arenasupport@gmail.com?subject=${encodeURIComponent(
+      return `mailto:arenasupprt@gmail.com?subject=${encodeURIComponent(
         `[ArenaX Contact] ${formData.subject}`
       )}&body=${encodeURIComponent(
         `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
@@ -368,10 +368,10 @@ describe('Adversarial Challenger Suite: Milestone 4 (Negative Invariants, Intera
         const mailtoUrl = generateMailtoFallback(tc.input);
 
         // Protocol check
-        assert.ok(mailtoUrl.startsWith('mailto:arenasupport@gmail.com?'));
+        assert.ok(mailtoUrl.startsWith('mailto:arenasupprt@gmail.com?'));
 
         // Parse query string safely
-        const queryString = mailtoUrl.slice('mailto:arenasupport@gmail.com?'.length);
+        const queryString = mailtoUrl.slice('mailto:arenasupprt@gmail.com?'.length);
         const params = new URLSearchParams(queryString);
 
         // Invariant: exactly 2 params (subject and body) — no leaked parameters from injections

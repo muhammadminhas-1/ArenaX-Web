@@ -703,7 +703,7 @@ Every section across the homepage and standalone pages is mapped below in strict
   - Brand Column: `ArenaX` | `Pakistan's premier mobile esports platform...` | `Platform Operational 24/7`
   - Quick Links: `Home`, `About Us`, `FAQs`, `Contact Us`
   - Legal & Security: `Terms & Conditions`, `Privacy Policy`, `100% Refund Policy`, `Zero-Tolerance Fair Play` (all 4 navigate to `/terms`)
-  - Official Channels: Facebook, Instagram, TikTok, YouTube | Email: `arenasupport@gmail.com`
+  - Official Channels: Facebook, Instagram, TikTok, YouTube | Email: `arenasupprt@gmail.com`
   - Bottom Strip: `© 2026 ArenaX. All rights reserved. Built for competitive esports in Pakistan.` | `Free Fire Bermuda • Clash Squad 4v4 • ArenaX Vision Verified`
   - Regulatory Disclaimer: `ArenaX is a skill-based esports tournament platform. Outcomes depend entirely on player skill and strategy. Users must be 18+ or have parental consent.`
 * **Media Used**:
@@ -775,7 +775,7 @@ Every section across the homepage and standalone pages is mapped below in strict
     10. *Is ArenaX legal and compliant in Pakistan?* (100% skill-based esports compliance under Pakistan law)
     11. *How are combat points calculated for Bermuda tournaments?* (20 PTS Booyah, 5 PTS Kill)
     12. *Can I play with my friends in Duo and Squad formats?* (6-digit squad codes, instant team assembly)
-  - Bottom Helpdesk Card: `Still Have Questions or Need Match Assistance?` | Button: `Contact arenasupport@gmail.com`
+  - Bottom Helpdesk Card: `Still Have Questions or Need Match Assistance?` | Button: `Contact arenasupprt@gmail.com`
 * **Media Used**: Icons (`lucide-react`): `ChevronDown`, `HelpCircle`, `Mail`.
 * **Colors**: Closed accordion `border-white/10`, open accordion `border-[#00C878]/40`, chevron rotate `#00C878`.
 * **Typography**: Questions `font-heading font-bold text-sm sm:text-base`, answers `text-xs sm:text-sm text-[#A1A1AA] leading-relaxed`.
@@ -794,7 +794,7 @@ Every section across the homepage and standalone pages is mapped below in strict
   - Eyebrow: `24/7 PLAYER SUPPORT DESK`
   - Headline: `Get in Touch`
   - 3 Channels:
-    1. `Official Email`: `arenasupport@gmail.com`
+    1. `Official Email`: `arenasupprt@gmail.com`
     2. `WhatsApp Helpline`: `+92 336 7135319` (Mon–Sat, 9:00 AM to 6:00 PM PKT)
     3. `In-App Live Chat`: Available in Mobile App
   - Message Form Fields: Full Name, Email Address, Subject, Message Details | Submit Button: `Submit Message`
@@ -828,7 +828,7 @@ Every section across the homepage and standalone pages is mapped below in strict
     9. Limitation of Liability
     10. Dispute Resolution & Arbitration (Arbitration Act, 1940; proceedings in Lahore or Islamabad, Pakistan)
     11. Governing Law & Jurisdiction (Laws of the Islamic Republic of Pakistan)
-    12. Official Contact Information (`arenasupport@gmail.com`)
+    12. Official Contact Information (`arenasupprt@gmail.com`)
 * **Media Used**: Icons (`lucide-react`): `ShieldAlert`, `ArrowLeft`.
 * **Colors**: `.premium-card` with white/5 section dividers.
 * **Typography**: Clause headings `font-heading font-bold text-base sm:text-lg text-white`, clause body `text-xs sm:text-sm text-[#A1A1AA] leading-relaxed`.
@@ -1143,7 +1143,7 @@ This section outlines design, structural, and technical flaws observed directly 
   - Destination URL: `https://wa.me/+923367135319`
   - Locations: Floating button (`WhatsAppButton.jsx`), Helpline link (`Features.jsx`), Helpline link (`Contact.jsx`), JSON-LD schema telephone (`index.html`).
 * **Official Support Email**:
-  - Destination: `arenasupport@gmail.com`
+  - Destination: `arenasupprt@gmail.com`
   - Locations: `FAQ.jsx`, `Contact.jsx`, `Terms.jsx`, `Footer.jsx`, `index.html` Schema.
 * **Official Social Media Channels**:
   - Facebook: `https://www.facebook.com/share/17NfG8Syiq/`
@@ -1170,7 +1170,7 @@ This section outlines design, structural, and technical flaws observed directly 
 ### 8.4 SEO & Structured Data (JSON-LD)
 * **Root Structured Data** (`index.html` lines 52–124):
   - `@graph` schema defining:
-    1. `Organization`: Name: ArenaX, URL: `https://marenax.site/`, Logo: `https://marenax.site/logo.png`, Support Email: `arenasupport@gmail.com`, Telephone: `+923367135319`, Social URLs.
+    1. `Organization`: Name: ArenaX, URL: `https://marenax.site/`, Logo: `https://marenax.site/logo.png`, Support Email: `arenasupprt@gmail.com`, Telephone: `+923367135319`, Social URLs.
     2. `WebSite`: Name: ArenaX, Publisher: ArenaX.
     3. `WebApplication`: OS: Android, Category: GameApplication, Price: 0 PKR, Rating: 4.8 / 5.0 (10,000 ratings).
     4. `SportsOrganization`: Sport: Esports, URL: `https://marenax.site/`.

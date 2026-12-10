@@ -201,7 +201,7 @@ describe('Functional Invariants & Calculations Suite (R3)', () => {
       };
 
       const mailto = generateMailtoUrl(formData);
-      assert.ok(mailto.startsWith('mailto:arenasupport@gmail.com?'));
+      assert.ok(mailto.startsWith('mailto:arenasupprt@gmail.com?'));
       assert.ok(mailto.includes('subject=' + encodeURIComponent('[ArenaX Contact] ' + formData.subject)));
       assert.ok(mailto.includes('body='));
       assert.ok(mailto.includes(encodeURIComponent('Name: Saad Ali')));
@@ -214,8 +214,8 @@ describe('Functional Invariants & Calculations Suite (R3)', () => {
       const source = fs.readFileSync(contactPath, 'utf8');
 
       assert.ok(
-        source.includes('mailto:arenasupport@gmail.com') || source.includes('arenasupport@gmail.com'),
-        'Contact.tsx must contain fallback to arenasupport@gmail.com'
+        source.includes('mailto:arenasupprt@gmail.com') || source.includes('arenasupprt@gmail.com'),
+        'Contact.tsx must contain fallback to arenasupprt@gmail.com'
       );
       assert.ok(
         source.includes('encodeURIComponent'),

@@ -150,7 +150,7 @@ Per Phase 2 requirements:
   - Social Links: Facebook, Instagram, TikTok, YouTube
   - Support email
   - Copyright statement and game category tags
-- **Preservation Strategy**: Retain all link destinations and official social links; upgrade year to 2026; fix support email to `arenasupport@gmail.com`; ensure legal links smoothly scroll or open appropriate sections.
+- **Preservation Strategy**: Retain all link destinations and official social links; upgrade year to 2026; fix support email to `arenasupprt@gmail.com`; ensure legal links smoothly scroll or open appropriate sections.
 
 ---
 
@@ -174,7 +174,7 @@ Per Phase 2 requirements:
 |---|---|---|
 | Brand Name | **ArenaX** | Exact case preservation (`ArenaX` or `Arena` + emerald `X`). |
 | Canonical Domain | `https://marenax.site/` (also `marenax.com`) | Preserve existing routing; do not alter server config. |
-| Official Support Email | `arenasupport@gmail.com` | Standardize across all 5 pages (fixing `arenasupprt` typos). |
+| Official Support Email | `arenasupprt@gmail.com` | Standardize across all 5 pages (fixing `arenasupprt` typos). |
 | Official Phone / WhatsApp | `+92 336 7135319` | Preserve across Contact, WhatsApp button, and Schema. |
 | Official Facebook | `https://www.facebook.com/share/17NfG8Syiq/` | Preserve exact link. |
 | Official Instagram | `https://www.instagram.com/arenaxbattlefield` | Preserve exact link. |

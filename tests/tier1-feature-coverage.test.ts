@@ -264,7 +264,7 @@ describe('Tier 1: Comprehensive Feature Coverage (Features 1–20)', () => {
     it('F19: Contact page provides ticket form and 3 channel cards', () => {
       const contact = readComponentSource('Contact.tsx');
       assert.ok(contact.includes('formData'), 'Contact must manage formData');
-      assert.ok(contact.includes('arenasupport@gmail.com'));
+      assert.ok(contact.includes('arenasupprt@gmail.com'));
     });
 
     it('F20: Legal documents contain Terms, Privacy, Refund Policy, and Fair Play', () => {

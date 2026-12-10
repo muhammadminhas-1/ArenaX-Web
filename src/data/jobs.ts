@@ -3,7 +3,7 @@
  * Only list roles you are actively hiring for; remove an entry once it is filled.
  * Applications go to CAREERS_EMAIL with a prefilled subject.
  */
-export const CAREERS_EMAIL = 'arenasupport@gmail.com';
+export const CAREERS_EMAIL = 'arenasupprt@gmail.com';
 
 export interface Job {
   id: string;

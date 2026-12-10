@@ -246,8 +246,8 @@ describe('Adversarial Challenger Suite: Milestone 1 (Navigation, Chrome & Primit
       assert.ok(footerSrc.includes('rel="noopener noreferrer"'));
     });
 
-    it('verifies support email link is mailto:arenasupport@gmail.com', () => {
-      assert.ok(footerSrc.includes('href="mailto:arenasupport@gmail.com"'));
+    it('verifies support email link is mailto:arenasupprt@gmail.com', () => {
+      assert.ok(footerSrc.includes('href="mailto:arenasupprt@gmail.com"'));
     });
 
     it('verifies WhatsApp wa.me link target number and parameters', () => {

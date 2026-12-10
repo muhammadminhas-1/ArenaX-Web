@@ -124,7 +124,7 @@ export function computeOrganizerRevenue(
  */
 export function generateMailtoUrl(
   formData: { name: string; email: string; subject: string; message: string },
-  supportEmail: string = 'arenasupport@gmail.com'
+  supportEmail: string = 'arenasupprt@gmail.com'
 ): string {
   const subjectEncoded = encodeURIComponent(`[ArenaX Contact] ${formData.subject}`);
   const bodyEncoded = encodeURIComponent(

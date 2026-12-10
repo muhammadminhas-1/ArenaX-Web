@@ -48,7 +48,7 @@ Implementation will proceed in **5 sequential, verified stages**:
    - Upgrade mobile menu with $\ge 48\text{px}$ touch targets and backdrop blur.
 4. **`src/components/Footer.jsx`**:
    - Update copyright year to 2026.
-   - Fix support email typo (`arenasupprt@gmail.com` -> `arenasupport@gmail.com`).
+   - Fix support email typo (`arenasupprt@gmail.com` -> `arenasupprt@gmail.com`).
    - Replace emoji brand icon with Lucide `Shield` icon.
    - Ensure social links point to verified official handles (Facebook, Instagram, TikTok, YouTube).
 
@@ -95,7 +95,7 @@ Implementation will proceed in **5 sequential, verified stages**:
 17. **`src/components/About.jsx`**:
     - Retain founding story, mission, and 4 pillars; replace raw emojis with Lucide icons; update narrative to reflect Free Fire focus and zero-trust fair play.
 18. **`src/components/FAQ.jsx`**:
-    - Retain all 9 existing FAQs; add 5 new verified questions; fix email typo to `arenasupport@gmail.com`.
+    - Retain all 9 existing FAQs; add 5 new verified questions; fix email typo to `arenasupprt@gmail.com`.
 19. **`src/components/Contact.jsx`**:
     - Correct support hours from `IST` to `PKT`; fix email typo; connect social channels to official handles; replace emojis with SVG icons.
 20. **`src/components/Terms.jsx`**:

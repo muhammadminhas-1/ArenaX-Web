@@ -34,7 +34,7 @@ export const LegalList = ({ items }: { items: ReactNode[] }) => (
   <ul className="ag-legal-list">{items.map((item, i) => <li key={i}>{item}</li>)}</ul>
 );
 
-export const SupportMail = () => <a className="ag-inline-link" href="mailto:arenasupport@gmail.com">arenasupport@gmail.com</a>;
+export const SupportMail = () => <a className="ag-inline-link" href="mailto:arenasupprt@gmail.com">arenasupprt@gmail.com</a>;
 
 export default function LegalPage({ seo, crumb, title, highlight, subtitle, image, sections, help }: LegalPageProps) {
   const { pathname } = useLocation();
@@ -86,7 +86,7 @@ export default function LegalPage({ seo, crumb, title, highlight, subtitle, imag
           <div className="ag-card ag-side-box ag-side-help">
             <h3>{help.title}</h3>
             <p>{help.text}</p>
-            <a className="ag-link" href="mailto:arenasupport@gmail.com"><Mail size={16} /> arenasupport@gmail.com</a>
+            <a className="ag-link" href="mailto:arenasupprt@gmail.com"><Mail size={16} /> arenasupprt@gmail.com</a>
           </div>
         </aside>
       </div>
