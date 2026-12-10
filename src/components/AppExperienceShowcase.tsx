@@ -178,7 +178,7 @@ function DesktopShowcase() {
               <h2 id="journey-title" className="text-[2.4rem] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-5xl lg:text-[3.4rem]">
                 <span className="font-medium text-[#F4F4F4]/55">Inside</span> the app
               </h2>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-[#C4C4C8] md:text-lg">Screens from ArenaX 2.0 on Android.</p>
+              <p className="mt-4 max-w-md text-base leading-relaxed text-[#C4C4C8] md:text-lg">Screens from the ArenaX Android app.</p>
               <div className="mt-8 min-h-[170px]" aria-live="polite">
                 <StepText active={active} reduce={reduce} />
               </div>

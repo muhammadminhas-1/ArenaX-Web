@@ -12,4 +12,4 @@ export const SITE_URL = 'https://getarenax.com';
  */
 export const APK_URL = 'https://github.com/muhammadminhas-1/ArenaX-Web/releases/latest/download/ArenaX.apk';
 export const APK_FILE = 'ArenaX.apk';
-export const APP_VERSION = '2.0';
+export const APP_VERSION = '1.0.0';
