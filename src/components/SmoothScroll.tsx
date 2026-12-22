@@ -6,6 +6,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 export default function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
   const location = useLocation();
@@ -71,7 +73,7 @@ export default function SmoothScroll() {
   }, []);
 
   // 5. Intelligent Pause/Resume via MutationObserver when mobile drawer/modal opens
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
         if (mutation.type === 'attributes' && mutation.attributeName === 'style') {

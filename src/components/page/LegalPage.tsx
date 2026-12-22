@@ -12,7 +12,7 @@ export interface LegalSection {
 }
 
 interface LegalPageProps {
-  seo: { title: string; description: string; canonical: string };
+  seo: { title: string; description: string; canonical: string; breadcrumb?: string };
   crumb: string;
   title: string;
   highlight?: string;

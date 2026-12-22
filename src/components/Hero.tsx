@@ -16,10 +16,11 @@ const PHONES = [
 
 function useWide() {
   const q = '(min-width: 640px)';
-  const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches);
+  const [wide, setWide] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia(q);
     const on = () => setWide(mq.matches);
+    on();
     mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);
   }, []);
@@ -172,7 +173,7 @@ export default function Hero() {
         <div className="text-center xl:text-left">
           <HeroTitle />
           <motion.p {...rise(0.12)} className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-[#C4C4C8] md:text-lg xl:mx-0">
-            Pay the entry in AX, get the room ID and password in the app, and play. Prize money goes to a balance you can withdraw.
+            Join Free Fire tournaments in Pakistan. Pay the entry in AX and get the room ID and password in the ArenaX Android app.
           </motion.p>
           <motion.div {...rise(0.24)} className="mt-8 flex flex-col justify-center gap-3 sm:flex-row xl:justify-start">
             <a className="ag-btn whitespace-nowrap" href={APK_URL} onClick={() => trackDownload(APK_FILE, 'Android', APP_VERSION)}>

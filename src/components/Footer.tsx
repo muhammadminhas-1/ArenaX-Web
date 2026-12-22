@@ -3,7 +3,7 @@ import { ArrowUp, ArrowUpRight, Download } from 'lucide-react';
 import { trackDownload } from '../utils/analytics';
 import { APK_FILE, APK_URL, APP_VERSION } from '../data/app';
 
-const NAV = [['Roadmap', '/games'], ['Organizers', '/organizers'], ['About', '/about'], ['Careers', '/careers'], ['FAQs', '/faq'], ['Support', '/contact']];
+const NAV = [['Download', '/download'], ['Roadmap', '/games'], ['Organizers', '/organizers'], ['About', '/about'], ['Careers', '/careers'], ['FAQs', '/faq'], ['Support', '/contact']];
 const LEGAL = [['Terms', '/terms'], ['Privacy', '/privacy'], ['Refunds', '/refund-policy'], ['Fair play', '/fair-play']];
 const SOCIAL = [
   ['Instagram', 'https://www.instagram.com/arenaxbattlefield'],
@@ -16,7 +16,8 @@ const linkClass = 'inline-flex items-center gap-1.5 text-[15px] text-[#C4C4C8] t
 /* Footer on the same stage as the home hero: faint grid, green glow, mixed-weight closing line */
 export default function Footer() {
   // The home page already ends with a Download section, so the closing line is left out there
-  const showCta = useLocation().pathname !== '/';
+  const path = useLocation().pathname;
+  const showCta = path !== '/' && path !== '/download';
   const toTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   return (
     <footer className="relative isolate overflow-hidden border-t border-white/[0.07] bg-[#0B0D0C] px-5 pb-8 pt-16 text-[#F4F4F4] sm:px-6 md:pt-20" aria-label="Site footer">

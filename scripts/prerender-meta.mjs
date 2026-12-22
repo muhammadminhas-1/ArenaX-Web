@@ -1,55 +1,51 @@
-// After `vite build`: write one HTML file per route with that page's own <head>.
-//
-// The site is a single-page app, so without this every URL serves the home page's title and
-// description until JavaScript runs. Search engines that do not run JavaScript, and link previews on
-// WhatsApp, Facebook and X, would see the home page for every link. This copies dist/index.html to
-// dist/<route>.html and swaps in the page's title, description, canonical URL, social tags and a
-// breadcrumb. The text comes from src/data/seo-pages.json, the same file the app uses at runtime.
-//
-// Hosting: vercel.json has "cleanUrls": true, so /about serves about.html. Netlify does the same by default.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { createServer } from 'vite';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://getarenax.com';
-const pages = JSON.parse(readFileSync(join(root, 'src/data/seo-pages.json'), 'utf8'));
-const base = readFileSync(join(root, 'dist/index.html'), 'utf8');
+const root = fileURLToPath(new URL('../', import.meta.url));
+const dist = new URL('../dist/', import.meta.url);
+const escape = (value) => value.replace(/[&"<>]/g, (char) => ({
+  '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;',
+})[char]);
 
-const esc = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const setAttr = (html, pattern, value) => {
-  const next = html.replace(pattern, (_, start, end) => `${start}${esc(value)}${end}`);
-  if (next === html) throw new Error(`prerender-meta: tag not found for ${pattern}`);
-  return next;
-};
+const vite = await createServer({ root, server: { middlewareMode: true, ws: false }, appType: 'custom' });
+try {
+  const { APK_URL, APP_VERSION, SITE_URL, pages, renderPage } = await vite.ssrLoadModule('/src/entry-static.tsx');
+  const template = await readFile(new URL('index.html', dist), 'utf8');
+  const graphPattern = /(<script type="application\/ld\+json">)\s*([\s\S]*?)\s*(<\/script>)/;
+  const graph = JSON.parse(template.match(graphPattern)[2]);
+  const app = graph['@graph'].find((entity) => entity['@type'] === 'MobileApplication');
+  Object.assign(app, { softwareVersion: APP_VERSION, downloadUrl: APK_URL, installUrl: `${SITE_URL}/download` });
+  const base = template.replace(graphPattern, (_, start, _json, end) => `${start}${JSON.stringify(graph)}${end}`);
 
-let written = 0;
-for (const [path, page] of Object.entries(pages)) {
-  if (path === '/') continue; // index.html already carries the home page head
-  const url = `${SITE}${path}`;
-  let html = base;
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(page.title)}</title>`);
-  html = setAttr(html, /(<meta name="title" content=")[^"]*(")/, page.title);
-  html = setAttr(html, /(<meta name="description"\s+content=")[^"]*(")/, page.description);
-  html = setAttr(html, /(<link rel="canonical" href=")[^"]*(")/, url);
-  html = setAttr(html, /(<meta property="og:url" content=")[^"]*(")/, url);
-  html = setAttr(html, /(<meta property="og:title" content=")[^"]*(")/, page.title);
-  html = setAttr(html, /(<meta property="og:description"\s+content=")[^"]*(")/, page.description);
-  html = setAttr(html, /(<meta name="twitter:url" content=")[^"]*(")/, url);
-  html = setAttr(html, /(<meta name="twitter:title" content=")[^"]*(")/, page.title);
-  html = setAttr(html, /(<meta name="twitter:description"\s+content=")[^"]*(")/, page.description);
+  function set(html, pattern, value) {
+    if (!pattern.test(html)) throw new Error(`Missing metadata matching ${pattern}`);
+    return html.replace(pattern, (_, start, end) => `${start}${escape(value)}${end}`);
+  }
 
-  const breadcrumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'ArenaX', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: page.crumb, item: url },
-    ],
-  };
-  html = html.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>\n</head>`);
+  for (const [path, page] of Object.entries(pages)) {
+    const url = `${SITE_URL}${path}`;
+    let html = set(base, /(<title>)[^<]*(<\/title>)/, page.title);
+    for (const [pattern, value] of [
+      [/(<meta name="title" content=")[^"]*(")/, page.title],
+      [/(<meta name="description"\s+content=")[^"]*(")/, page.description],
+      [/(<link rel="canonical" href=")[^"]*(")/, url],
+      [/(<meta property="og:url" content=")[^"]*(")/, url],
+      [/(<meta property="og:title" content=")[^"]*(")/, page.title],
+      [/(<meta property="og:description"\s+content=")[^"]*(")/, page.description],
+      [/(<meta name="twitter:url" content=")[^"]*(")/, url],
+      [/(<meta name="twitter:title" content=")[^"]*(")/, page.title],
+      [/(<meta name="twitter:description"\s+content=")[^"]*(")/, page.description],
+    ]) {
+      html = set(html, pattern, value);
+    }
+    html = html.replace('<div id="root"></div>', () => `<div id="root">${renderPage(path)}</div>`);
+    await writeFile(new URL(path === '/' ? 'index.html' : `${path.slice(1)}.html`, dist), html);
+  }
 
-  writeFileSync(join(root, 'dist', `${path.slice(1)}.html`), html);
-  written += 1;
+  const urls = Object.keys(pages).map((path) => `  <url><loc>${escape(SITE_URL + path)}</loc></url>`).join('\n');
+  await writeFile(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+  console.log(`Prerendered ${Object.keys(pages).length} pages and generated sitemap.xml`);
+} finally {
+  await vite.close();
 }
-console.log(`prerender-meta: wrote ${written} route pages`);

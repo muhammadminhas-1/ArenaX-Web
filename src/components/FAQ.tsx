@@ -8,7 +8,7 @@ import PageHero from './page/PageHero';
 const QUESTIONS = [
   { category: 'Getting started', q: 'What is ArenaX?', a: 'ArenaX is a Free Fire tournament platform for mobile players in Pakistan. Explore Bermuda Battle Royale and Clash Squad formats, review match details, and participate through the Android app.' },
   { category: 'Getting started', q: 'How do I join my first match?', a: 'Download the Android APK, complete registration, and add your Free Fire player details. Choose an available tournament, read its rules and entry requirements, then follow the room instructions in the app.' },
-  { category: 'Getting started', q: 'Where can I get the Android app?', a: 'Use the download section on the homepage. The QR code and download button point to the same APK. Follow the installation guide and contact support if installation fails.' },
+  { category: 'Getting started', q: 'Where can I get the Android app?', a: 'Get ArenaX.apk from the ArenaX download page. Open the APK on your Android phone and follow the installation prompts.' },
   { category: 'Matches', q: 'Which formats can I explore?', a: 'The website introduces Bermuda Battle Royale with Solo, Duo, and Squad lineups, plus Clash Squad 4v4. Check the app for current event availability, player limits, and schedules.' },
   { category: 'Matches', q: 'How do I check the scoring rules?', a: 'Read the rules attached to your event before joining. The website calculator illustrates one scoring formula; it does not display an official match result.' },
   { category: 'Matches', q: 'What should I do if a result looks wrong?', a: 'Keep your match details and relevant screenshots. Contact support with the match identifier, your player UID, and an explanation of what needs review.' },
@@ -61,6 +61,7 @@ export default function FAQ() {
             </details>
           ))}
           {filtered.length === 0 && <p className="ag-card ag-faq-empty">No matching questions. Try a different search or contact support.</p>}
+          <Link className="ag-link" to="/download">Download ArenaX for Android <ArrowUpRight size={16} /></Link>
           <Link className="ag-link" to="/refund-policy">Read the refund policy <ArrowUpRight size={16} /></Link>
         </div>
       </div>
