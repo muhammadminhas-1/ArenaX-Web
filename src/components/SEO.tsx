@@ -1,12 +1,14 @@
 import { useEffect } from 'react';
+import { SITE_URL } from '../data/app';
 
 interface SEOProps {
   title: string;
   description: string;
   canonical?: string;
   ogImage?: string;
-  keywords?: string;
   schema?: object;
+  noindex?: boolean;
+  breadcrumb?: string;
 }
 
 function updateOrCreateMeta(
@@ -31,9 +33,7 @@ function updateOrCreateMeta(
   }
 }
 
-export function SEO({ title, description, canonical, ogImage, keywords, schema }: SEOProps) {
-  const schemaStr = schema ? JSON.stringify(schema) : '';
-
+export function SEO({ title, description, canonical, ogImage, schema, noindex, breadcrumb }: SEOProps) {
   useEffect(() => {
     document.title = title;
 
@@ -47,17 +47,15 @@ export function SEO({ title, description, canonical, ogImage, keywords, schema }
     updateOrCreateMeta('meta[property="og:description"]', 'content', description, { property: 'og:description' });
     updateOrCreateMeta('meta[name="twitter:description"]', 'content', description, { name: 'twitter:description' });
 
-    // Keywords
-    if (keywords) {
-      updateOrCreateMeta('meta[name="keywords"]', 'content', keywords, { name: 'keywords' });
-    }
-
     // Canonical & URL synchronization
     if (canonical) {
       updateOrCreateMeta('link[rel="canonical"]', 'href', canonical, { tag: 'link', rel: 'canonical' });
       updateOrCreateMeta('meta[property="og:url"]', 'content', canonical, { property: 'og:url' });
       updateOrCreateMeta('meta[name="twitter:url"]', 'content', canonical, { name: 'twitter:url' });
+    } else {
+      document.querySelector('link[rel="canonical"]')?.remove();
     }
+    updateOrCreateMeta('meta[name="robots"]', 'content', noindex ? 'noindex' : 'index, follow, max-image-preview:large', { name: 'robots' });
 
     // Social image synchronization
     if (ogImage) {
@@ -65,22 +63,20 @@ export function SEO({ title, description, canonical, ogImage, keywords, schema }
       updateOrCreateMeta('meta[name="twitter:image"]', 'content', ogImage, { name: 'twitter:image' });
     }
 
-    // Dynamic JSON-LD schema
-    if (schemaStr) {
-      const script = document.createElement('script');
-      script.type = 'application/ld+json';
-      script.text = schemaStr;
-      script.id = 'page-schema';
-      document.head.appendChild(script);
+  }, [title, description, canonical, ogImage, noindex]);
 
-      return () => {
-        const existingScript = document.getElementById('page-schema');
-        if (existingScript) {
-          existingScript.remove();
-        }
-      };
-    }
-  }, [title, description, canonical, ogImage, keywords, schemaStr]);
-
-  return null;
+  const jsonLd = [
+    ...(schema ? [schema] : []),
+    ...(breadcrumb && canonical ? [{
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'ArenaX', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: breadcrumb, item: canonical },
+      ],
+    }] : []),
+  ];
+  return jsonLd.map((data, index) => (
+    <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
+  ));
 }

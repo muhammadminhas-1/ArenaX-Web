@@ -3,7 +3,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { ChevronRight, DownloadCloud } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion, useMotionValue, useMotionValueEvent } from 'motion/react';
 import { Button } from './primitives/Button';
-import { trackDownload, trackButtonClick } from '../utils/analytics';
+import { trackButtonClick } from '../utils/analytics';
 import { cn } from '../lib/utils';
 
 interface NavItem {
@@ -232,17 +232,8 @@ export const Navbar = () => {
 
   const handleDownloadClick = () => {
     trackButtonClick('download_app', 'navbar');
-    trackDownload('ArenaX.apk', 'Android', 'navbar');
     setMobileMenuOpen(false);
     document.body.style.overflow = '';
-    if (!isHomePage) {
-      navigate('/');
-      setTimeout(() => {
-        document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' });
-      }, 160);
-    } else {
-      document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   const isItemActive = (item: NavItem) =>
@@ -314,8 +305,8 @@ export const Navbar = () => {
 
             {/* Actions */}
             <div className="flex flex-shrink-0 items-center gap-1.5">
-              <button
-                type="button"
+              <Link
+                to="/download"
                 onClick={handleDownloadClick}
                 className={cn(
                   'hidden h-10 items-center gap-2 rounded-full border border-[#3ECF8E]/50 bg-[#3ECF8E]/[0.08] px-5 text-[14px] font-semibold tracking-[-0.01em] text-[#3ECF8E] transition-colors duration-200 hover:border-[#3ECF8E] hover:bg-[#3ECF8E] hover:text-[#06170F] sm:inline-flex',
@@ -324,10 +315,10 @@ export const Navbar = () => {
               >
                 <DownloadCloud className="h-4 w-4" strokeWidth={2.25} />
                 Get the app
-              </button>
+              </Link>
 
-              <button
-                type="button"
+              <Link
+                to="/download"
                 onClick={handleDownloadClick}
                 aria-label="Download the ArenaX app"
                 className={cn(
@@ -336,7 +327,7 @@ export const Navbar = () => {
                 )}
               >
                 <DownloadCloud className="h-[18px] w-[18px]" strokeWidth={1.75} />
-              </button>
+              </Link>
 
               <button
                 ref={toggleRef}
@@ -454,7 +445,10 @@ export const Navbar = () => {
                       variant="primary"
                       fullWidth
                       size="md"
-                      onClick={handleDownloadClick}
+                      onClick={() => {
+                        handleDownloadClick();
+                        navigate('/download');
+                      }}
                       icon={<DownloadCloud className="h-4 w-4" strokeWidth={1.75} />}
                       iconPosition="left"
                     >

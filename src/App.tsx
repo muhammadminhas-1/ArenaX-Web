@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Link, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import SmoothScroll from './components/SmoothScroll';
 import Hero from './components/Hero';
@@ -76,15 +76,23 @@ export default function App() {
           <Route path="/organizers" element={<OrganizersPage />} />
           <Route path="/careers" element={<CareersPage />} />
           <Route path="/faq" element={<FAQ />} />
+          <Route path="/download" element={<><SEO {...seoFor('/download')} /><Download standalone /></>} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/refund-policy" element={<RefundPolicy />} />
           <Route path="/fair-play" element={<FairPlay />} />
+          <Route path="*" element={
+            <section className="mx-auto max-w-6xl px-5 pb-20 pt-32">
+              <SEO title="Page not found | ArenaX" description="This ArenaX page could not be found." noindex />
+              <h1 className="mb-5 text-4xl font-bold">Page not found</h1>
+              <Link className="ag-link" to="/">Back to ArenaX</Link>
+            </section>
+          } />
         </Routes>
       </main>
       <Footer />
-      <WhatsAppButton />
+      {location.pathname !== '/download' && <WhatsAppButton />}
     </div>
   );
 }

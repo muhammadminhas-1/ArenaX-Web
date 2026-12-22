@@ -9,10 +9,10 @@ export type SeoPath = keyof typeof PAGES;
 
 export function seoFor(path: SeoPath) {
   const page = PAGES[path];
-  return { title: page.title, description: page.description, canonical: `${SITE_URL}${path === '/' ? '/' : path}` };
+  return { title: page.title, description: page.description, canonical: `${SITE_URL}${path}`, breadcrumb: path === '/' ? undefined : page.crumb };
 }
 
-/** FAQPage structured data, so Google can show the questions under the search result. */
+/** Structured questions and answers from the same copy displayed on the page. */
 export function faqSchema(items: readonly { q: string; a: string }[]) {
   return {
     '@context': 'https://schema.org',

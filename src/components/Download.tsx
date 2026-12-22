@@ -1,6 +1,7 @@
 import { Download as DownloadIcon } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { motion } from 'motion/react';
+import { Link } from 'react-router-dom';
 import { AndroidPhone } from '@/components/ui/android-phone';
 import { trackDownload } from '../utils/analytics';
 import { APK_FILE, APK_URL, APP_VERSION } from '../data/app';
@@ -9,13 +10,14 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 const INSTALL = [
   { title: 'Download the APK', text: 'Tap the button on your Android phone. The file is ArenaX.apk.' },
-  { title: 'Allow the install', text: 'If Android asks, let your browser install apps, then open the file.' },
+  { title: 'Open the APK', text: 'Open ArenaX.apk from Downloads. If Android asks, allow installs from the app that opened the file, then tap Install.' },
   { title: 'Sign up', text: 'Create your account and add your Free Fire player details.' },
 ];
 
-export default function Download() {
+export default function Download({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? 'h1' : 'h2';
   return (
-    <section id="download" className="relative isolate overflow-hidden px-5 py-20 text-[#F4F4F4] md:py-28" aria-labelledby="download-title">
+    <section id="download" className={`relative isolate overflow-hidden px-5 pb-20 text-[#F4F4F4] md:pb-28 ${standalone ? 'pt-32 md:pt-40' : 'pt-20 md:pt-28'}`} aria-labelledby="download-title">
       {/* A winning team on stage, dimmed */}
       <div className="absolute inset-0 -z-10" aria-hidden="true">
         <img src="/art/tournaments/34179720.webp" alt="" loading="lazy" className="h-full w-full object-cover object-[50%_35%] opacity-50 [filter:saturate(0.6)_blur(2px)]" />
@@ -24,8 +26,10 @@ export default function Download() {
 
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <h2 id="download-title" className="text-[2.4rem] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-5xl lg:text-[3.4rem]"><span className="font-medium text-[#F4F4F4]/55">Download</span> ArenaX</h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#C4C4C8] md:text-lg">Free, Android only. It installs from an APK file, not from the Play Store.</p>
+          <Heading id="download-title" className="text-[2.4rem] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-5xl lg:text-[3.4rem]">
+            {standalone ? 'Download ArenaX for Android' : 'Download ArenaX'}
+          </Heading>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#C4C4C8] md:text-lg">ArenaX is a free Android download for players joining Free Fire tournaments in Pakistan.</p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
             <a className="ag-btn" href={APK_URL} onClick={() => trackDownload(APK_FILE, 'Android', APP_VERSION)}>
@@ -35,12 +39,13 @@ export default function Download() {
           </div>
 
           {/* Install steps as a connected line */}
-          <ol className="relative mt-12 space-y-7 border-l border-white/10 pl-8">
+          <h2 className={standalone ? 'mb-5 mt-10 text-xl font-semibold' : 'sr-only'}>How to install the APK</h2>
+          <ol className="relative mt-5 space-y-7 border-l border-white/10 pl-8">
             {INSTALL.map((step, i) => (
               <motion.li
                 key={step.title}
                 className="relative"
-                initial={{ opacity: 0, x: -12 }}
+                initial={standalone ? false : { opacity: 0, x: -12 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.8 }}
                 transition={{ duration: 0.5, delay: i * 0.1, ease }}
@@ -51,6 +56,14 @@ export default function Download() {
               </motion.li>
             ))}
           </ol>
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+            {standalone ? (
+              <>
+                <Link className="ag-link" to="/faq">Installation and match FAQ</Link>
+                <Link className="ag-link" to="/contact">Contact support</Link>
+              </>
+            ) : <Link className="ag-link" to="/download">ArenaX APK and installation guide</Link>}
+          </div>
         </div>
 
         {/* The app's home screen, with a QR code for people reading on a computer */}

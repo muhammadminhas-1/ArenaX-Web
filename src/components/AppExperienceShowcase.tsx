@@ -16,10 +16,11 @@ const CHAPTERS = [
 const MOBILE_QUERY = '(max-width: 767px)';
 
 function useIsMobile() {
-  const [mobile, setMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia(MOBILE_QUERY).matches);
+  const [mobile, setMobile] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia(MOBILE_QUERY);
     const on = () => setMobile(mq.matches);
+    on();
     mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);
   }, []);

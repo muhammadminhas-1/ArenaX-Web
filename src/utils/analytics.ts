@@ -55,6 +55,7 @@ export const initGA = () => {
       ga.initialize("G-TE33KZTQP0", {
         gtagOptions: {
           debug_mode: false,
+          send_page_view: false,
         },
       });
     } else {
